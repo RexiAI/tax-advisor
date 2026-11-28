@@ -55,7 +55,7 @@ export function selectVerifiedPilots(
   candidates: readonly PilotCandidate[],
   slots = 2
 ): PilotSelection {
-  const ordered = [...candidates].sort((left, right) => rank(left) - rank(right));
+  const ordered = candidates.toSorted((left, right) => rank(left) - rank(right));
   const selected = ordered.filter((candidate) => candidate.verified).slice(0, slots);
   const replaced = ordered
     .filter((candidate) => !candidate.verified)
